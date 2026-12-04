@@ -1,5 +1,10 @@
 .streamlit/secrets.toml
 
+# Local processed datasets
+/data/processed/*
+!/data/processed/malicious_urls_balanced_20k.csv
+/data/raw/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

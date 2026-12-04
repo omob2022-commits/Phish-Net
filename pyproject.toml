@@ -1,11 +1,19 @@
 [project]
-name = "blank-app-template"
+name = "phish-net"
 version = "0.1.0"
-description = "A simple Streamlit app template."
+description = "Four-class URL classification with an interactive Streamlit app."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pymupdf",
+    "scikit-learn",
+    "seaborn",
     "streamlit>=1.61.1",
+    "xgboost",
 ]
 
 [tool.uv]

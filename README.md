@@ -1,25 +1,20 @@
-# 🎈 Blank app template
+# Phish-Net
 
-A simple Streamlit app template for you to modify!
+Phish-Net is a university machine learning project for four-class URL classification. The current app is the initial Streamlit template.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+## Local setup
 
-### How to run it on your own machine
+Install Python 3.14 and uv, then run the following commands from the repository root.
 
-Prerequisite: install `uv` if you don't already have it.
-
+```console
+uv sync --locked
+uv run --locked streamlit run streamlit_app.py
 ```
-$ curl -LsSf https://astral.sh/uv/install.sh | sh
+
+The initial experiments use the balanced 20,000-row CSV in `data/processed/`. See [data/README.md](data/README.md) for file paths, class counts and checksums. The [project plan](PROJECT_PLAN.md) describes the training protocol and application requirements.
+
+After changing dependencies, regenerate the submission file with:
+
+```console
+uv export --locked --format requirements-txt --no-hashes --no-dev --no-emit-project --output-file requirements.txt
 ```
-
-1. Sync the dependencies
-
-   ```
-   $ uv sync
-   ```
-
-2. Run the app
-
-   ```
-   $ uv run streamlit run streamlit_app.py
-   ```
