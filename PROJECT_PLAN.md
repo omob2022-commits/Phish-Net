@@ -1,6 +1,6 @@
 # Phish-Net — Machine Learning Project Plan (Repository-aligned revision)
 
-**Status:** Proposed implementation baseline; review before coding. Existing repository contents have not been inspected beyond the visible file tree. Preserve the Streamlit-generated repository and verify its configuration during setup.
+**Status:** Implementation in progress. Sections 13 through 16 mark verified tasks with **DONE**.
 
 **Course:** Machine Learning (10672311)  
 **Team:** 2 students  
@@ -212,14 +212,14 @@ Phish-Net/
 
 Create directories only when their first useful file is implemented. Keep the `src` layout flat initially, with no unnecessary nested packages. Use `python -m src.train` (via `uv run`) for training. Use `uv run streamlit run streamlit_app.py` locally. Keep raw URL strings as inert text, never fetch or execute target URLs, and avoid turning them into clickable links. Review data redistribution rights and artifact sizes before committing data/models; the deployed app must still have access to its necessary trusted artifacts and demo dataset. Avoid committing uploaded user files, secrets, caches, or virtual environments.
 
-**Before parallel work:** inspect the existing README, pyproject, Python version, Streamlit entrypoint and GitHub workflows; run the unmodified app; create branches from the existing main branch; agree on the shared prediction interface and artifact manifest. Person A owns model/data files; Person B owns Streamlit views and file extraction. Coordinate edits to shared dependencies/configuration and merge through reviewed pull requests. No actual repository modifications have been made by this plan.
+**Before parallel work:** inspect the existing README, pyproject, Python version, Streamlit entrypoint and GitHub workflows; run the unmodified app; create branches from the existing main branch; agree on the shared prediction interface and artifact manifest. Person A owns model/data files; Person B owns Streamlit views and file extraction. Coordinate edits to shared dependencies/configuration and merge through reviewed pull requests.
 
 ## 13. Fair Work Distribution (by effort and responsibility)
 
 The work is divided by complexity and dependencies, not by assigning the same number of tasks. Person A owns the data/ML pipeline, which has the heavier technical and experimental workload. Person B owns EDA, file-scanning/app UX, and deployment, which has more integration and presentation work. Both share decisions, testing, and final explanation.
 
 ### Person A — Data and ML Pipeline (heavier implementation load)
-- Audit the source and processed datasets; implement reproducible cleaning and sampling.
+- Audit the source and processed datasets; implement reproducible cleaning and sampling. **DONE** [Preparation script](src/data_prep.py) and [tests](tests/test_data_prep.py).
 - Implement and test the shared URL feature extractor with clear feature names.
 - Build the train/test split and leakage-safe preprocessing pipeline.
 - Train all five required models, run baseline CV and hyperparameter tuning.
@@ -228,7 +228,7 @@ The work is divided by complexity and dependencies, not by assigning the same nu
 - Explain the data and modeling decisions in the report and presentation.
 
 ### Person B — EDA, Application, File Scanner, and Delivery
-- Perform EDA and prepare class balance and feature-distribution charts; document findings.
+- Perform EDA and prepare class balance and feature-distribution charts; document findings. **DONE** [Executed notebook](notebooks/eda.ipynb) and [charts](notebooks/figures/sample_distributions.png).
 - Build Streamlit pages for dataset exploration, model comparison, feature importance, and prediction.
 - Implement CSV/PDF URL extraction and results display/download, using the shared extractor/model interface.
 - Integrate saved artifacts, handle user input/errors, and deploy the app.
@@ -244,8 +244,8 @@ The work is divided by complexity and dependencies, not by assigning the same nu
 
 ## 14. Milestones and Completion Criteria
 
-1. **Scope and data confirmed:** schema, classes, sample method, and limitations documented.
-2. **Data audit/EDA complete:** cleaning is reproducible; counts and charts are saved.
+1. **Scope and data confirmed:** schema, classes, sample method, and limitations documented. **DONE**
+2. **Data audit/EDA complete:** cleaning is reproducible; counts and charts are saved. **DONE**
 3. **Feature extractor complete:** stable ordered features; tests pass on normal and edge-case URLs.
 4. **ML experiments complete:** five models, baseline CV, tuning, and recorded best parameters.
 5. **Evaluation complete:** final test metrics and plots produced once using the held-out test set.
@@ -254,9 +254,9 @@ The work is divided by complexity and dependencies, not by assigning the same nu
 
 ## 15. Deliverables Checklist
 
-- [ ] GitHub source repository with README and `requirements.txt`.
-- [ ] Reproducible data-cleaning and sampling code; data provenance and audit notes.
-- [ ] EDA notebook/plots and short findings.
+- [x] GitHub source repository with README and `requirements.txt`. **DONE**
+- [x] Reproducible data-cleaning and sampling code; data provenance and audit notes. **DONE**
+- [x] EDA notebook/plots and short findings. **DONE**
 - [ ] Feature extractor with descriptive names and tests.
 - [ ] Five model pipelines, CV/tuning records, and final test results.
 - [ ] Comparison table, confusion matrices, multiclass ROC/AUC, and feature importance.
@@ -270,8 +270,8 @@ The work is divided by complexity and dependencies, not by assigning the same nu
 
 | Day | Main outcome | Person A | Person B | Shared checkpoint |
 |---|---|---|---|---|
-| 1 | Scope and repository | Verify data/schema, configure reproducible cleaning | Inspect and run existing app; configure dependencies; preserve starter files | Agree interfaces, class names, and feature plan |
-| 2 | Data audit + EDA | Cleaning and sample script | EDA notebook and charts | Review counts, exclusions, and observations |
+| 1 | Scope and repository | Verify data/schema, configure reproducible cleaning **DONE** | Inspect and run existing app; configure dependencies; preserve starter files **DONE** | Agree interfaces, class names, and feature plan |
+| 2 | Data audit + EDA | Cleaning and sample script **DONE** | EDA notebook and charts **DONE** | Review counts, exclusions, and observations |
 | 3 | Features + split | Feature extractor and tests; split/preprocessing pipeline | App input flow and file extraction prototype | Test shared feature schema |
 | 4 | Baseline models | Train five baselines and CV | Dataset/model-results UI | Confirm metrics format and artifact contract |
 | 5 | Tuning + integration | Tune models and record best parameters | Integrate saved pipelines; prediction (including manual feature form) and file results | End-to-end smoke test |
