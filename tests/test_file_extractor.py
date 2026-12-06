@@ -21,6 +21,18 @@ class FileExtractorTests(unittest.TestCase):
         ])
         self.assertTrue(all(item.source == "page 1" for item in results))
 
+    def test_text_extraction_preserves_query_without_path(self):
+        results = extract_urls_from_text(
+            "https://example.org?id=42 and example.net/search?q=phish#results",
+        )
+        self.assertEqual(
+            [item.url for item in results],
+            [
+                "https://example.org?id=42",
+                "example.net/search?q=phish#results",
+            ],
+        )
+
     def test_csv_column_selection_and_rows(self):
         content = b"url,notes\nhttps://example.test/login,ok\nexample.org/a,bad\n"
         columns, results = extract_urls_from_csv(content, "url")
