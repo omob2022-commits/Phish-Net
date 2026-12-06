@@ -54,7 +54,7 @@ Keep both tabs in `streamlit_app.py`. For prediction, pass each URL from `file_e
 | [x] **DONE** | A | Evaluate each tuned model once on the held-out test set and save the fitted pipelines and results. | [Saved pipelines](artifacts/models/) and [results](artifacts/results.json). XGBoost was selected; its held-out accuracy is 82.40% and macro-F1 is 82.52%. |
 | [x] **DONE** | B | Preserve the query string when extracting URLs from PDF or text, including URLs with no explicit path. | [Shared text extraction](src/file_extractor.py) and [query-preservation test](tests/test_file_extractor.py). |
 | [x] **DONE** | B | Connect A's five saved pipelines and results to the app. Test model selection and predictions from URLs and files. | [App](streamlit_app.py), [trusted model runtime](src/model_runtime.py), and [runtime tests](tests/test_model_runtime.py). |
-| [ ] | B | Deploy the integrated app and verify instructor access. | A live link, screenshots and an updated README. |
+| [x] **DONE** | B | Deploy the integrated app and verify instructor access. | [Live app](https://appapppy-fuemtajyxnwj3moq95qk73.streamlit.app/), sign-in and URL prediction verified, Data and Results tab verified, and [README](README.md) updated. |
 | [ ] | A + B | Compare predictions for the same example through the app and the saved pipeline. Summarize results, limits and the choice of best model. | GitHub source with README and requirements.txt, PDF report, PowerPoint with short demo, screenshots, short video and deployed link. Rehearse the online presentation together. |
 
 Mark a row **DONE** and link its output once verified. A can evaluate the tuned models while B fixes file extraction. B connects the app after A provides the saved models and results.

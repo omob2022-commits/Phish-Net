@@ -2,6 +2,12 @@
 
 Phish-Net is a university machine learning project for four-class URL classification. It provides a two-tab Streamlit interface for URL/file extraction and dataset exploration.
 
+## Deployment
+
+Live app: https://appapppy-fuemtajyxnwj3moq95qk73.streamlit.app/
+
+The instructor-accessible deployment uses a private app sign-in gate. The deployment password is managed only in Streamlit Community Cloud secrets and is not stored in this repository.
+
 ## Local setup
 
 Install Python 3.14 and uv, then run the following commands from the repository root.
