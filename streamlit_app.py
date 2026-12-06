@@ -90,12 +90,6 @@ def prediction_view() -> None:
             elif uploaded is not None:
                 st.warning("No usable URLs were found in the uploaded file.")
 
-    with st.expander("Manual feature values"):
-        values = {}
-        for column in FEATURE_COLUMNS:
-            values[column] = st.number_input(column, value=0.0, key=f"feature-{column}")
-        st.dataframe(pd.DataFrame([values])[list(FEATURE_COLUMNS)])
-
 
 @st.cache_data
 def load_data(path: str) -> pd.DataFrame:
