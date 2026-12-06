@@ -1,10 +1,14 @@
 """Extract features from URL text without contacting the host."""
 
+import argparse
+import csv
 import re
 from ipaddress import ip_address
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import SplitResult, quote, unquote, urlsplit
 
-from src.data_prep import CONTROL, SPACE
+from src.data_prep import CLASSES, COLUMNS, CONTROL, SPACE
 
 
 _COUNT_SYMBOLS = (
@@ -118,3 +122,44 @@ def extract_features(url: str) -> dict[str, int | float | None]:
         has_nonstandard_port=int(parts.port not in (None, 80, 443)),
     )
     return row
+
+
+def export_features(source: Path, output: Path) -> int:
+    """Write unscaled features in source order, replacing the output after a complete run."""
+    if source.resolve() == output.resolve():
+        raise ValueError("Choose an output path different from the source CSV.")
+    with source.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        if next(reader, None) != COLUMNS:
+            raise ValueError("Expected a cleaned CSV with header url,type.")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        # Stage beside the output so Windows inherits the project directory's access rules.
+        target = NamedTemporaryFile(mode="w", dir=output.parent, suffix=".tmp",
+                                    encoding="utf-8-sig", newline="", delete=False)
+        staged = Path(target.name)
+        count = 0
+        try:
+            with target:
+                writer = csv.DictWriter(target, fieldnames=("url", *FEATURE_COLUMNS, "type"))
+                writer.writeheader()
+                for record in reader:
+                    if len(record) != 2 or not record[0].strip() or record[1] not in CLASSES:
+                        raise ValueError(f"Expected a URL and known label at line {reader.line_num}.")
+                    url, label = record
+                    writer.writerow({"url": url, **extract_features(url), "type": label})
+                    count += 1
+            if count == 0:
+                raise ValueError("The source CSV contains no data rows.")
+            staged.replace(output)
+        finally:
+            staged.unlink(missing_ok=True)
+    return count
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Export URL features from a cleaned, labeled CSV.")
+    parser.add_argument("--input", type=Path, default=Path("data/processed/malicious_urls_balanced_20k.csv"))
+    parser.add_argument("--output", type=Path, help="Defaults to <input_stem>_features.csv beside the input.")
+    args = parser.parse_args()
+    destination = args.output or args.input.with_name(args.input.stem + "_features.csv")
+    print(f"Exported {export_features(args.input, destination)} rows to {destination}")
