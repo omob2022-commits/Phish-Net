@@ -1,4 +1,7 @@
+import csv
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 # VS Code can launch this file by path, with only tests/ on the import path.
 if __name__ == "__main__" and not __package__:
@@ -9,7 +12,7 @@ if __name__ == "__main__" and not __package__:
 
 from src.feature_extractor import (
     FEATURE_COLUMNS, extract_features, extract_hostname, extract_path, extract_query,
-    hostname_length, path_length, query_length, without_web_prefix,
+    export_feature_csv, hostname_length, path_length, query_length, without_web_prefix,
 )
 
 
@@ -155,6 +158,34 @@ class FeatureRowTests(unittest.TestCase):
         row = extract_features(" café.example/a b ")
         self.assertEqual(row, extract_features("café.example/a%20b"))
         self.assertEqual(row["hostname_length"], 12)
+
+
+class FeatureExportTests(unittest.TestCase):
+    def test_export_preserves_rows_labels_and_direct_features(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "source.csv"
+            output = Path(directory) / "features.csv"
+            with source.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(["url", "type"])
+                writer.writerow(["https://example.test/a?id=42", "benign"])
+                writer.writerow(["shop.example/path", "phishing"])
+
+            self.assertEqual(export_feature_csv(source, output), 2)
+            with output.open("r", encoding="utf-8-sig", newline="") as stream:
+                reader = csv.DictReader(stream)
+                rows = list(reader)
+
+            self.assertEqual(reader.fieldnames, ["url", *FEATURE_COLUMNS, "type"])
+            self.assertEqual([row["url"] for row in rows], [
+                "https://example.test/a?id=42",
+                "shop.example/path",
+            ])
+            for row in rows:
+                direct = extract_features(row["url"])
+                for column in FEATURE_COLUMNS:
+                    actual = float(row[column]) if direct[column] is not None else None
+                    self.assertEqual(actual, direct[column])
 
 
 if __name__ == "__main__":

@@ -2,8 +2,11 @@
 
 import argparse
 import csv
+import argparse
+import csv
 import re
 from ipaddress import ip_address
+from pathlib import Path
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import SplitResult, quote, unquote, urlsplit
@@ -122,6 +125,50 @@ def extract_features(url: str) -> dict[str, int | float | None]:
         has_nonstandard_port=int(parts.port not in (None, 80, 443)),
     )
     return row
+
+
+def export_feature_csv(source: Path, output: Path) -> int:
+    """Export the ordered 18-feature schema alongside source URL and label."""
+    with source.open("r", encoding="utf-8-sig", newline="") as source_stream:
+        reader = csv.DictReader(source_stream)
+        if reader.fieldnames != ["url", "type"]:
+            raise ValueError("Expected CSV header url,type")
+        source_rows = list(reader)
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="utf-8-sig", newline="") as output_stream:
+        writer = csv.DictWriter(
+            output_stream,
+            fieldnames=["url", *FEATURE_COLUMNS, "type"],
+        )
+        writer.writeheader()
+        for source_row in source_rows:
+            url = source_row["url"]
+            writer.writerow(
+                {
+                    "url": url,
+                    **extract_features(url),
+                    "type": source_row["type"],
+                }
+            )
+    return len(source_rows)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=Path("data/processed/malicious_urls_balanced_20k.csv"),
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/processed/malicious_urls_balanced_20k_features.csv"),
+    )
+    args = parser.parse_args()
+    count = export_feature_csv(args.input, args.output)
+    print(f"Exported {count:,} rows to {args.output}")
 
 
 def export_features(source: Path, output: Path) -> int:
