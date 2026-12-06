@@ -22,6 +22,13 @@ Or set `PHISH_NET_PASSWORD` in the hosting environment. Do not commit secrets or
 
 The initial experiments use the balanced 20,000-row CSV in `data/processed/`. See [data/README.md](data/README.md) for file paths, class counts and checksums. The [project plan](PROJECT_PLAN.md) describes the training protocol and application requirements.
 
+Rebuild the ordered feature CSV and final model artifacts with:
+
+```console
+uv run --locked python -m src.feature_extractor
+uv run --locked python -m src.train
+```
+
 After changing dependencies, regenerate the submission file with:
 
 ```console

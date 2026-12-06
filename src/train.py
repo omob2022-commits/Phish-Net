@@ -127,6 +127,14 @@ def evaluate(pipeline, X_test, y_test) -> dict:
     roc_auc = None
     if hasattr(pipeline, "predict_proba"):
         probabilities = pipeline.predict_proba(X_test)
+        probabilities = np.asarray(probabilities, dtype=float)
+        row_sums = probabilities.sum(axis=1, keepdims=True)
+        probabilities = np.divide(
+            probabilities,
+            row_sums,
+            out=np.zeros_like(probabilities),
+            where=row_sums != 0,
+        )
         roc_auc = float(
             roc_auc_score(
                 y_test,
@@ -137,10 +145,16 @@ def evaluate(pipeline, X_test, y_test) -> dict:
         )
     elif hasattr(pipeline, "decision_function"):
         scores = pipeline.decision_function(X_test)
+        scores = np.asarray(scores, dtype=float)
+        if scores.ndim == 1:
+            scores = np.column_stack((-scores, scores))
+        shifted = scores - np.max(scores, axis=1, keepdims=True)
+        exp_scores = np.exp(shifted)
+        probabilities = exp_scores / exp_scores.sum(axis=1, keepdims=True)
         roc_auc = float(
             roc_auc_score(
                 y_test,
-                scores,
+                probabilities,
                 multi_class="ovr",
                 average="macro",
             )

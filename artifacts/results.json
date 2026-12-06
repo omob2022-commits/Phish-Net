@@ -1,0 +1,418 @@
+{
+  "seed": 42,
+  "class_order": [
+    "benign",
+    "defacement",
+    "phishing",
+    "malware"
+  ],
+  "feature_order": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "digit_count",
+    "digit_ratio",
+    "dot_count",
+    "hyphen_count",
+    "slash_count",
+    "at_count",
+    "question_mark_count",
+    "equals_count",
+    "percent_count",
+    "path_depth",
+    "hostname_label_count",
+    "host_is_ip",
+    "host_has_punycode",
+    "has_nonstandard_port"
+  ],
+  "split": {
+    "train": 14000,
+    "test": 6000,
+    "test_fraction": 0.3
+  },
+  "cv_folds": 5,
+  "selected_model": "XGBoost",
+  "models": [
+    {
+      "model": "Gaussian Naive Bayes",
+      "slug": "gaussian_naive_bayes",
+      "candidate_count": 5,
+      "best_parameters": {
+        "gaussiannb__var_smoothing": 0.1
+      },
+      "cv_accuracy_mean": 0.5210714285714286,
+      "cv_accuracy_std": 0.007805021931227288,
+      "cv_macro_f1_mean": 0.5125146876931695,
+      "cv_macro_f1_std": 0.006358823443623582,
+      "test": {
+        "accuracy": 0.5168333333333334,
+        "precision_macro": 0.5852496523265539,
+        "recall_macro": 0.5168333333333334,
+        "f1_macro": 0.5071238861044153,
+        "per_class": {
+          "benign": {
+            "precision": 0.49654218533886585,
+            "recall": 0.23933333333333334,
+            "f1": 0.32298695456590193,
+            "support": 1500
+          },
+          "defacement": {
+            "precision": 0.43389830508474575,
+            "recall": 0.8533333333333334,
+            "f1": 0.5752808988764045,
+            "support": 1500
+          },
+          "phishing": {
+            "precision": 0.4358288770053476,
+            "recall": 0.43466666666666665,
+            "f1": 0.43524699599465955,
+            "support": 1500
+          },
+          "malware": {
+            "precision": 0.9747292418772563,
+            "recall": 0.54,
+            "f1": 0.694980694980695,
+            "support": 1500
+          }
+        },
+        "confusion_matrix": [
+          [
+            359,
+            614,
+            516,
+            11
+          ],
+          [
+            113,
+            1280,
+            107,
+            0
+          ],
+          [
+            115,
+            723,
+            652,
+            10
+          ],
+          [
+            136,
+            333,
+            221,
+            810
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.8151982777777779
+      }
+    },
+    {
+      "model": "Decision Tree",
+      "slug": "decision_tree",
+      "candidate_count": 6,
+      "best_parameters": {
+        "decisiontreeclassifier__max_depth": 20,
+        "decisiontreeclassifier__min_samples_leaf": 1
+      },
+      "cv_accuracy_mean": 0.7619285714285714,
+      "cv_accuracy_std": 0.012064029854345121,
+      "cv_macro_f1_mean": 0.7624019985837774,
+      "cv_macro_f1_std": 0.01153132526232616,
+      "test": {
+        "accuracy": 0.7803333333333333,
+        "precision_macro": 0.7822640007660088,
+        "recall_macro": 0.7803333333333333,
+        "f1_macro": 0.7810835982766722,
+        "per_class": {
+          "benign": {
+            "precision": 0.7191867852604829,
+            "recall": 0.7546666666666667,
+            "f1": 0.7364996746909565,
+            "support": 1500
+          },
+          "defacement": {
+            "precision": 0.7746852220013254,
+            "recall": 0.7793333333333333,
+            "f1": 0.7770023263542705,
+            "support": 1500
+          },
+          "phishing": {
+            "precision": 0.7171853856562923,
+            "recall": 0.7066666666666667,
+            "f1": 0.7118871725990598,
+            "support": 1500
+          },
+          "malware": {
+            "precision": 0.9179986101459346,
+            "recall": 0.8806666666666667,
+            "f1": 0.8989452194624021,
+            "support": 1500
+          }
+        },
+        "confusion_matrix": [
+          [
+            1132,
+            141,
+            185,
+            42
+          ],
+          [
+            166,
+            1169,
+            140,
+            25
+          ],
+          [
+            228,
+            161,
+            1060,
+            51
+          ],
+          [
+            48,
+            38,
+            93,
+            1321
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.8701986851851852
+      }
+    },
+    {
+      "model": "Random Forest",
+      "slug": "random_forest",
+      "candidate_count": 6,
+      "best_parameters": {
+        "randomforestclassifier__min_samples_leaf": 2,
+        "randomforestclassifier__n_estimators": 100
+      },
+      "cv_accuracy_mean": 0.8107857142857144,
+      "cv_accuracy_std": 0.006024609395417006,
+      "cv_macro_f1_mean": 0.8127434015068161,
+      "cv_macro_f1_std": 0.005817986509373025,
+      "test": {
+        "accuracy": 0.8181666666666667,
+        "precision_macro": 0.823130204576157,
+        "recall_macro": 0.8181666666666667,
+        "f1_macro": 0.8198530804436536,
+        "per_class": {
+          "benign": {
+            "precision": 0.74906600249066,
+            "recall": 0.802,
+            "f1": 0.7746297488731487,
+            "support": 1500
+          },
+          "defacement": {
+            "precision": 0.8130841121495327,
+            "recall": 0.812,
+            "f1": 0.8125416944629753,
+            "support": 1500
+          },
+          "phishing": {
+            "precision": 0.7641693811074919,
+            "recall": 0.782,
+            "f1": 0.7729818780889621,
+            "support": 1500
+          },
+          "malware": {
+            "precision": 0.9662013225569435,
+            "recall": 0.8766666666666667,
+            "f1": 0.9192590003495281,
+            "support": 1500
+          }
+        },
+        "confusion_matrix": [
+          [
+            1203,
+            117,
+            163,
+            17
+          ],
+          [
+            173,
+            1218,
+            105,
+            4
+          ],
+          [
+            176,
+            126,
+            1173,
+            25
+          ],
+          [
+            54,
+            37,
+            94,
+            1315
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.9578879074074074
+      }
+    },
+    {
+      "model": "XGBoost",
+      "slug": "xgboost",
+      "candidate_count": 8,
+      "best_parameters": {
+        "xgbclassifier__learning_rate": 0.3,
+        "xgbclassifier__max_depth": 6,
+        "xgbclassifier__n_estimators": 200
+      },
+      "cv_accuracy_mean": 0.8118571428571428,
+      "cv_accuracy_std": 0.007183456049585497,
+      "cv_macro_f1_mean": 0.8129956003128868,
+      "cv_macro_f1_std": 0.007101735732978084,
+      "test": {
+        "accuracy": 0.824,
+        "precision_macro": 0.8272638073081551,
+        "recall_macro": 0.824,
+        "f1_macro": 0.8252193438589379,
+        "per_class": {
+          "benign": {
+            "precision": 0.7610223642172524,
+            "recall": 0.794,
+            "f1": 0.7771615008156607,
+            "support": 1500
+          },
+          "defacement": {
+            "precision": 0.8263750828363154,
+            "recall": 0.8313333333333334,
+            "f1": 0.82884679295447,
+            "support": 1500
+          },
+          "phishing": {
+            "precision": 0.766819072501633,
+            "recall": 0.7826666666666666,
+            "f1": 0.7746618277796107,
+            "support": 1500
+          },
+          "malware": {
+            "precision": 0.9548387096774194,
+            "recall": 0.888,
+            "f1": 0.9202072538860103,
+            "support": 1500
+          }
+        },
+        "confusion_matrix": [
+          [
+            1191,
+            107,
+            175,
+            27
+          ],
+          [
+            147,
+            1247,
+            97,
+            9
+          ],
+          [
+            177,
+            122,
+            1174,
+            27
+          ],
+          [
+            50,
+            33,
+            85,
+            1332
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.9589785925925927
+      }
+    },
+    {
+      "model": "Support Vector Machine (SVM)",
+      "slug": "svm",
+      "candidate_count": 6,
+      "best_parameters": {
+        "svc__C": 10.0,
+        "svc__gamma": 0.1
+      },
+      "cv_accuracy_mean": 0.7842857142857144,
+      "cv_accuracy_std": 0.0024743582965269842,
+      "cv_macro_f1_mean": 0.7851974690320184,
+      "cv_macro_f1_std": 0.002739824666885086,
+      "test": {
+        "accuracy": 0.7915,
+        "precision_macro": 0.7936495174854146,
+        "recall_macro": 0.7915,
+        "f1_macro": 0.7922968995340726,
+        "per_class": {
+          "benign": {
+            "precision": 0.7195198989260897,
+            "recall": 0.7593333333333333,
+            "f1": 0.7388906908855012,
+            "support": 1500
+          },
+          "defacement": {
+            "precision": 0.7952443857331571,
+            "recall": 0.8026666666666666,
+            "f1": 0.7989382879893829,
+            "support": 1500
+          },
+          "phishing": {
+            "precision": 0.7506793478260869,
+            "recall": 0.7366666666666667,
+            "f1": 0.743606998654105,
+            "support": 1500
+          },
+          "malware": {
+            "precision": 0.9091544374563243,
+            "recall": 0.8673333333333333,
+            "f1": 0.8877516206073013,
+            "support": 1500
+          }
+        },
+        "confusion_matrix": [
+          [
+            1139,
+            114,
+            180,
+            67
+          ],
+          [
+            185,
+            1204,
+            97,
+            14
+          ],
+          [
+            189,
+            157,
+            1105,
+            49
+          ],
+          [
+            70,
+            39,
+            90,
+            1301
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.9287385185185184
+      }
+    }
+  ],
+  "winner_feature_importance": {
+    "equals_count": 0.2271122932434082,
+    "hostname_label_count": 0.14335334300994873,
+    "dot_count": 0.08091835677623749,
+    "slash_count": 0.06600180268287659,
+    "question_mark_count": 0.062254659831523895,
+    "host_has_punycode": 0.06169629842042923,
+    "digit_ratio": 0.0566023588180542,
+    "path_length": 0.044229619204998016,
+    "hyphen_count": 0.04235384240746498,
+    "path_depth": 0.039431117475032806,
+    "digit_count": 0.033399078994989395,
+    "query_length": 0.028973115608096123,
+    "percent_count": 0.027446094900369644,
+    "url_length": 0.0255117230117321,
+    "hostname_length": 0.022707903757691383,
+    "at_count": 0.021930737420916557,
+    "has_nonstandard_port": 0.01607763208448887,
+    "host_is_ip": 0.0
+  }
+}
